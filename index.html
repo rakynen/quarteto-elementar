@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quarteto Elementar</title>
+  <meta name="description" content="Quarteto Elementar: o jogo das quatro fadas dos elementos.">
+  <link rel="icon" href="img/avatar-fogo.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== HOME (cena 1) ===== -->
+  <main class="hero" id="home">
+    <div class="quad q-fogo"></div>
+    <div class="quad q-ar"></div>
+    <div class="quad q-agua"></div>
+    <div class="quad q-terra"></div>
+
+    <img class="fada fada-fogo" src="img/fada-fogo.webp" alt="Fira, fada do fogo">
+    <img class="fada fada-ar" src="img/fada-ar.webp" alt="Aura, fada do ar">
+    <img class="fada fada-agua" src="img/fada-agua.webp" alt="Umi, fada da água">
+    <img class="fada fada-terra" src="img/fada-terra.webp" alt="Gaia, fada da terra">
+
+    <div class="logo-glow"></div>
+    <button class="logo-centro" id="logo-centro" aria-label="Ver as fadas reunidas">
+      <img src="img/logo.webp" alt="Quarteto Elementar">
+    </button>
+  </main>
+
+  <!-- ===== CENA 2: as fadas reunidas ===== -->
+  <section class="cena" id="cena" aria-hidden="true">
+    <div class="cena-arte">
+      <img class="cena-base" src="img/cenario-fadas.webp" alt="As quatro fadas reunidas">
+      <div class="oval"><div class="parte p-agua"><img src="img/cenario-fadas.webp" alt=""></div></div>
+      <div class="oval"><div class="parte p-fogo"><img src="img/cenario-fadas.webp" alt=""></div></div>
+      <div class="oval"><div class="parte p-ar"><img src="img/cenario-fadas.webp" alt=""></div></div>
+      <div class="oval"><div class="parte p-terra"><img src="img/cenario-fadas.webp" alt=""></div></div>
+      <button class="disco" id="logo-volta" aria-label="Voltar para o início">
+        <img src="img/logo.webp" alt="Quarteto Elementar">
+      </button>
+    </div>
+    <div class="brilhos" id="brilhos"></div>
+  </section>
+
+  <div class="flash" id="flash"></div>
+
+  <!-- ===== TOPO ===== -->
+  <header class="topo">
+    <a href="#" class="logo-canto" data-home><img src="img/logo-pequena.webp" alt="Quarteto Elementar"></a>
+    <nav class="menu" id="menu" aria-label="Menu principal">
+      <span class="indicador" id="indicador"></span>
+      <button class="menu-item ativo" data-home>Home</button>
+      <button class="menu-item" data-open="como-jogar">Como jogar</button>
+      <button class="menu-item" data-open="personagens">Personagens</button>
+      <button class="menu-item" data-open="cartas">Cartas</button>
+      <button class="menu-item" data-open="quebra-cabeca">Quebra-cabeça</button>
+      <button class="menu-item" data-open="faq">FAQ e créditos</button>
+    </nav>
+  </header>
+
+  <!-- Botão de som -->
+  <button class="som" id="som" aria-label="Desligar o som" title="Som">
+    <svg class="ico-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+    <svg class="ico-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 9.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+
+  <!-- ===== POP-UP: COMO JOGAR ===== -->
+  <div class="overlay" id="como-jogar" role="dialog" aria-modal="true" aria-labelledby="t-como">
+    <section class="painel">
+      <h2 class="faixa" id="t-como"><span class="gems g1"></span>Como jogar<span class="gems g2"></span></h2>
+      <button class="fechar" aria-label="Fechar">✕</button>
+      <div class="conteudo">
+        <article class="passo" style="--cor:#f06e28">
+          <span class="num">1</span>
+          <div><h3>Preparação</h3><p>O jogo começa com a escolha dos personagens e o posicionamento dos peões na casa inicial. A ordem da jogada pode ser definida pelos próprios jogadores.</p></div>
+        </article>
+        <article class="passo" style="--cor:#5f96d7">
+          <span class="num">2</span>
+          <div><h3>Na sua vez</h3><p>Jogue o dado e ande o número de casas sorteado. Se parar em uma casa de evento, pegue uma carta e faça o que ela manda.</p></div>
+        </article>
+        <article class="passo" style="--cor:#a09b46">
+          <span class="num">3</span>
+          <div><h3>As cartas</h3><p>As cartas trazem bônus ou penalidades, como andar para frente ou para trás, jogar de novo ou ficar uma rodada sem jogar.</p></div>
+        </article>
+        <article class="passo" style="--cor:#be8ce1">
+          <span class="num">4</span>
+          <div><h3>Regra de imunidade</h3><p>Se você parar em uma casa do mesmo elemento do seu personagem, fica protegido e não precisa pegar uma carta.</p></div>
+        </article>
+        <article class="passo" style="--cor:#ecbe46">
+          <span class="num">5</span>
+          <div><h3>Objetivo</h3><p>Vence quem chegar primeiro ao final do tabuleiro, seguindo as regras e os efeitos das cartas.</p></div>
+        </article>
+        <div class="centro"><button class="botao-laranja" data-close>Entendi, bora jogar!</button></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== POP-UP: PERSONAGENS ===== -->
+  <div class="overlay" id="personagens" role="dialog" aria-modal="true" aria-labelledby="t-pers">
+    <section class="painel">
+      <h2 class="faixa" id="t-pers"><span class="gems g1"></span>Personagens<span class="gems g2"></span></h2>
+      <button class="fechar" aria-label="Fechar">✕</button>
+      <div class="conteudo">
+        <article class="fada-card" style="--cor:#5f96d7">
+          <img class="avatar" src="img/avatar-agua.webp" alt="Umi">
+          <div><h3>Umi <span class="tag">Fada da Água</span></h3><p>Doce, sensível e intuitiva. É observadora, compreende os sentimentos dos outros e costuma agir com calma. Mas, quando necessário, demonstra uma força surpreendente.</p></div>
+        </article>
+        <article class="fada-card" style="--cor:#f06e28">
+          <img class="avatar" src="img/avatar-fogo.webp" alt="Fira">
+          <div><h3>Fira <span class="tag">Fada do Fogo</span></h3><p>Corajosa, impulsiva e determinada. Tem personalidade forte, gosta de desafios e não desiste facilmente. É a mais intensa e protetora do grupo.</p></div>
+        </article>
+        <article class="fada-card" style="--cor:#be8ce1">
+          <img class="avatar" src="img/avatar-ar.webp" alt="Aura">
+          <div><h3>Aura <span class="tag">Fada do Ar</span></h3><p>Alegre, criativa e aventureira. Adora novidades, é espontânea e está sempre inventando alguma coisa. Não gosta de regras que limitem sua liberdade.</p></div>
+        </article>
+        <article class="fada-card" style="--cor:#7aa850">
+          <img class="avatar" src="img/avatar-terra.webp" alt="Gaia">
+          <div><h3>Gaia <span class="tag">Fada da Terra</span></h3><p>Gentil, paciente e protetora. É ligada à natureza, gosta de cuidar dos outros e transmite tranquilidade. Apesar de parecer tranquila, é muito determinada.</p></div>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== POP-UP: CARTAS ===== -->
+  <div class="overlay" id="cartas" role="dialog" aria-modal="true" aria-labelledby="t-cartas">
+    <section class="painel">
+      <h2 class="faixa" id="t-cartas"><span class="gems g1"></span>Cartas<span class="gems g2"></span></h2>
+      <button class="fechar" aria-label="Fechar">✕</button>
+      <div class="conteudo">
+        <p class="sub">Cada fada tem a sua carta, com a moldura e o símbolo do seu elemento.</p>
+        <div class="cartas-lista">
+          <article class="carta-info" style="--cor:#5f96d7">
+            <img src="img/carta-agua.webp" alt="Carta da Fada da Água">
+            <h3>Fada da Água</h3>
+            <p>Adaptação e movimento</p>
+          </article>
+          <article class="carta-info" style="--cor:#f06e28">
+            <img src="img/carta-fogo.webp" alt="Carta da Fada do Fogo">
+            <h3>Fada do Fogo</h3>
+            <p>Poder e confronto</p>
+          </article>
+          <article class="carta-info" style="--cor:#be8ce1">
+            <img src="img/carta-ar.webp" alt="Carta da Fada do Ar">
+            <h3>Fada do Ar</h3>
+            <p>Sorte e imprevisibilidade</p>
+          </article>
+          <article class="carta-info" style="--cor:#7aa850">
+            <img src="img/carta-terra.webp" alt="Carta da Fada da Terra">
+            <h3>Fada da Terra</h3>
+            <p>Proteção e resistência</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== POP-UP: QUEBRA-CABEÇA (JOGO DA MEMÓRIA) ===== -->
+  <div class="overlay" id="quebra-cabeca" role="dialog" aria-modal="true" aria-labelledby="t-qc">
+    <section class="painel painel-jogo">
+      <h2 class="faixa" id="t-qc"><span class="gems g1"></span>Quebra-cabeça<span class="gems g2"></span></h2>
+      <button class="fechar" aria-label="Fechar">✕</button>
+      <div class="conteudo">
+        <p class="sub">Encontre os pares das fadas!</p>
+        <div class="hud">
+          <div class="stat"><small>Jogadas</small><strong id="jogadas">0</strong></div>
+          <div class="stat"><small>Pares</small><strong id="pares">0/8</strong></div>
+          <div class="stat"><small>Tempo</small><strong id="tempo">00:00</strong></div>
+          <button class="botao-laranja reiniciar" id="reiniciar">↻ Reiniciar</button>
+        </div>
+        <div class="tabuleiro" id="tabuleiro"></div>
+        <div class="vitoria" id="vitoria" hidden>
+          <div class="vitoria-box">
+            <h3>Parabéns! ✨</h3>
+            <p id="vitoria-texto"></p>
+            <button class="botao-laranja" id="jogar-de-novo">Jogar de novo</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== POP-UP: FAQ E CRÉDITOS ===== -->
+  <div class="overlay" id="faq" role="dialog" aria-modal="true" aria-labelledby="t-faq">
+    <section class="painel">
+      <h2 class="faixa" id="t-faq"><span class="gems g1"></span>FAQ e créditos<span class="gems g2"></span></h2>
+      <button class="fechar" aria-label="Fechar">✕</button>
+      <div class="conteudo">
+        <h4 class="secao" style="--cor:#f06e28">Perguntas frequentes</h4>
+        <details class="pergunta" style="--cor:#f06e28" open>
+          <summary><span class="q">?</span>O que é o Quarteto Elementar?</summary>
+          <p>É um jogo de tabuleiro em que cada jogador escolhe uma das quatro fadas dos elementos: Umi (água), Fira (fogo), Aura (ar) ou Gaia (terra). Depois, é só avançar pelo tabuleiro e tentar chegar primeiro ao final, enfrentando os efeitos das cartas pelo caminho.</p>
+        </details>
+        <details class="pergunta" style="--cor:#5f96d7">
+          <summary><span class="q">?</span>Quem começa jogando?</summary>
+          <p>Vocês decidem! A ordem das jogadas é combinada entre os próprios jogadores antes da partida começar.</p>
+        </details>
+        <details class="pergunta" style="--cor:#be8ce1">
+          <summary><span class="q">?</span>O que acontece quando paro em uma casa de evento?</summary>
+          <p>Você pega uma carta e faz o que ela manda. Ela pode trazer um bônus, como andar para frente ou jogar de novo, ou uma penalidade, como voltar casas ou ficar uma rodada sem jogar.</p>
+        </details>
+        <details class="pergunta" style="--cor:#7aa850">
+          <summary><span class="q">?</span>Como funciona a regra de imunidade?</summary>
+          <p>Se você parar em uma casa do mesmo elemento da sua fada, fica protegido e não precisa pegar carta. Por exemplo: quem joga com a Fira está protegido nas casas de fogo.</p>
+        </details>
+        <details class="pergunta" style="--cor:#ecbe46">
+          <summary><span class="q">?</span>Como faço para vencer?</summary>
+          <p>Vence quem chegar primeiro ao final do tabuleiro, seguindo as regras e os efeitos das cartas. Às vezes uma carta muda tudo no último minuto!</p>
+        </details>
+
+        <h4 class="secao" style="--cor:#5f96d7">Créditos</h4>
+        <p class="dica">Clique na foto para conhecer cada pessoa do projeto.</p>
+        <div class="creditos" id="creditos"></div>
+        <p class="agradece">Agradecimentos especiais: texto de teste para os agradecimentos.</p>
+      </div>
+
+      <!-- Cartão da pessoa (abre ao clicar na foto) -->
+      <div class="perfil-fundo" id="perfil" hidden>
+        <div class="perfil" role="dialog" aria-modal="true" aria-labelledby="perfil-nome">
+          <button class="fechar fechar-perfil" aria-label="Fechar">✕</button>
+          <div class="bolha-area" id="bolha-area"><img class="fada-atras" id="fada-atras" src="" alt=""><div class="bolha"><span class="perfil-foto" id="perfil-foto"></span></div></div>
+          <div class="perfil-info">
+            <h3 id="perfil-nome"></h3>
+            <span class="tag" id="perfil-funcao"></span>
+            <p id="perfil-texto"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
